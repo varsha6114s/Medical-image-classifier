@@ -90,8 +90,11 @@ class MedicalImageClassifier:
         features_scaled = self.scaler.transform(features.reshape(1, -1))
         
         # Make prediction
-        prediction = self.model.predict(features_scaled)[0]
+        prediction_num = self.model.predict(features_scaled)[0]
         probabilities = self.model.predict_proba(features_scaled)[0]
+        
+        # Convert numeric prediction to string
+        prediction = 'normal' if prediction_num == 0 else 'abnormal'
         
         return prediction, probabilities
     

@@ -16,6 +16,8 @@ def load_dataset(data_dir):
     class_names = sorted(os.listdir(data_dir))
     
     for class_name in class_names:
+        if class_name.startswith('.'):  # Skip hidden files like .DS_Store
+            continue
         class_dir = os.path.join(data_dir, class_name)
         if not os.path.isdir(class_dir):
             continue
@@ -30,11 +32,12 @@ def load_dataset(data_dir):
                     img = img.convert('RGB')
                 # Resize for faster processing
                 img = img.resize((224, 224), Image.LANCZOS)
-                images.append(np.array(img))
+                images.append(img)  # Keep as PIL Image
                 labels.append(0 if class_name == 'normal' else 1)
     
-    print(f"Found {len(images)} images in {len(class_names)} classes: {class_names}")
-    return np.array(images), np.array(labels), class_names
+    valid_classes = [c for c in class_names if not c.startswith('.')]
+    print(f"Found {len(images)} images in {len(valid_classes)} classes: {valid_classes}")
+    return images, np.array(labels), valid_classes
 
 def plot_confusion_matrix(y_true, y_pred, class_names):
     """Plot confusion matrix with better visualization"""
@@ -82,7 +85,7 @@ def main():
     print("Confusion matrix saved as 'confusion_matrix.png'")
     
     # Save model
-    model.save_model(args.model_save_path)
+    model.save(args.model_save_path)
     print(f"Model saved to {args.model_save_path}")
 
 if __name__ == "__main__":

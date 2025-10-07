@@ -29,9 +29,16 @@ git clone https://github.com/yourusername/medical-image-classifier.git
 cd medical-image-classifier
 ```
 
-2. Install dependencies:
+2. Run the automated setup:
+```bash
+python3 setup.py
+```
+
+Or install manually:
 ```bash
 pip install -r requirements.txt
+python3 create_sample_images.py
+python3 train.py --data_dir data
 ```
 
 ## Usage
@@ -50,11 +57,20 @@ http://localhost:8501
 
 ```
 medical-image-classifier/
-├── app_new.py          # Streamlit application
-├── model.py            # Machine learning model
-├── train.py            # Training script
-├── requirements.txt    # Project dependencies
-└── README.md          # Project documentation
+├── app_new.py                    # Main Streamlit application
+├── app.py                        # Alternative Streamlit app (with more features)
+├── model.py                      # Machine learning model implementation
+├── train.py                      # Training script
+├── create_sample_images.py       # Generate sample medical images
+├── demo.py                       # Command-line demo
+├── setup.py                      # Automated setup script
+├── requirements.txt              # Project dependencies
+├── medical_classifier.joblib     # Trained model file
+├── confusion_matrix.png          # Model performance visualization
+├── data/                         # Training data directory
+│   ├── normal/                   # Normal medical images
+│   └── abnormal/                 # Abnormal medical images
+└── README.md                     # Project documentation
 ```
 
 ## How to Use
